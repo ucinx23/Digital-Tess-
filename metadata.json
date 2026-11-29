@@ -1,0 +1,6 @@
+{
+  "name": "RT Digital — Sistem Administrasi Warga PWA",
+  "description": "Aplikasi PWA 100% offline-first untuk manajemen data warga RT, Kartu Keluarga, verifikasi KTP, keuangan kas RT, Bansos & MBG, surat pengantar, dan penyimpanan folder lokal perangkat tanpa layanan cloud.",
+  "requestFramePermissions": [],
+  "majorCapabilities": []
+}
