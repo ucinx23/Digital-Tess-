@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
+import { assetUrl } from '../utils/assetUrl';
 import {
   CheckCircle2,
   Edit3,
@@ -409,7 +410,7 @@ export const ResidentsView: React.FC<ResidentsViewProps> = ({
       <div className="rt-glass-panel flex flex-col justify-between gap-4 rounded-2xl p-5 xl:flex-row xl:items-center">
         <div className="flex min-w-0 items-center gap-3.5">
           <img
-            src="/assets/png/icon-warga.png"
+            src={assetUrl('assets/png/icon-warga.png')}
             alt="Ikon Data Warga"
             className="h-12 w-12 shrink-0 object-contain drop-shadow-[0_6px_14px_rgba(14,165,233,0.32)]"
           />

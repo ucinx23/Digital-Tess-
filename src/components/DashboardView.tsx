@@ -6,6 +6,7 @@ import {
   CheckCircle2,
 } from 'lucide-react';
 import type { RTDatabase } from '../types/rt';
+import { assetUrl } from '../utils/assetUrl';
 import {
   AGE_CATEGORIES,
   computeDemographics,
@@ -64,7 +65,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
       <div className="rt-glass-panel flex flex-col justify-between gap-4 rounded-2xl p-5 lg:flex-row lg:items-center">
         <div className="flex items-center gap-4">
           <img
-            src="/assets/png/logo-rt-transparent.png"
+            src={assetUrl('assets/png/logo-rt-transparent.png')}
             alt="Logo RT Digital"
             className="h-14 w-14 shrink-0 object-contain drop-shadow-[0_6px_14px_rgba(14,165,233,0.4)]"
           />
@@ -89,7 +90,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
             className="btn-3d btn-3d-surface px-3.5 py-2 text-xs"
           >
             <img
-              src="/assets/png/icon-warga.png"
+              src={assetUrl('assets/png/icon-warga.png')}
               alt=""
               aria-hidden="true"
               className="h-4 w-4 object-contain"
@@ -102,7 +103,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
             className="btn-3d btn-3d-primary px-4 py-2 text-xs"
           >
             <img
-              src="/assets/png/icon-iuran.png"
+              src={assetUrl('assets/png/icon-iuran.png')}
               alt=""
               aria-hidden="true"
               className="h-4 w-4 object-contain"
@@ -130,7 +131,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
           className="btn-3d-surface flex items-center gap-3.5 rounded-2xl p-4 text-left transition hover:-translate-y-0.5"
         >
           <img
-            src="/assets/png/icon-warga.png"
+            src={assetUrl('assets/png/icon-warga.png')}
             alt="Ikon Warga"
             className="h-12 w-12 shrink-0 object-contain drop-shadow-[0_6px_12px_rgba(14,165,233,0.32)]"
           />
@@ -151,7 +152,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
           className="btn-3d-surface flex items-center gap-3.5 rounded-2xl p-4 text-left transition hover:-translate-y-0.5"
         >
           <img
-            src="/assets/png/icon-kk.png"
+            src={assetUrl('assets/png/icon-kk.png')}
             alt="Ikon Kartu Keluarga"
             className="h-12 w-12 shrink-0 object-contain drop-shadow-[0_6px_12px_rgba(16,185,129,0.3)]"
           />
@@ -174,7 +175,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
           className="btn-3d-surface flex items-center gap-3.5 rounded-2xl p-4 text-left transition hover:-translate-y-0.5"
         >
           <img
-            src="/assets/png/icon-iuran.png"
+            src={assetUrl('assets/png/icon-iuran.png')}
             alt="Ikon Keuangan"
             className="h-12 w-12 shrink-0 object-contain drop-shadow-[0_6px_12px_rgba(245,158,11,0.3)]"
           />
@@ -198,7 +199,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
           className="btn-3d-surface flex items-center gap-3.5 rounded-2xl p-4 text-left transition hover:-translate-y-0.5"
         >
           <img
-            src="/assets/png/icon-bansos.png"
+            src={assetUrl('assets/png/icon-bansos.png')}
             alt="Ikon Bansos & MBG"
             className="h-12 w-12 shrink-0 object-contain drop-shadow-[0_6px_12px_rgba(6,182,212,0.32)]"
           />

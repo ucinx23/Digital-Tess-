@@ -2,6 +2,7 @@ import React, { useMemo, useState } from 'react';
 import { MessageCircle, PhoneCall, Plus, ShieldAlert, Trash2 } from 'lucide-react';
 import type { EmergencyContact, RTDatabase } from '../types/rt';
 import { buildWhatsAppUrl } from '../utils/rtLogic';
+import { assetUrl } from '../utils/assetUrl';
 
 interface EmergencyViewProps {
   db: RTDatabase;
@@ -45,7 +46,7 @@ export const EmergencyView: React.FC<EmergencyViewProps> = ({
       <div className="flex flex-col justify-between gap-4 rounded-2xl border border-red-200/80 bg-white/90 p-5 backdrop-blur-md dark:border-red-900/50 dark:bg-slate-900/85 lg:flex-row lg:items-center">
         <div className="flex items-center gap-3.5">
           <img
-            src="/assets/png/icon-darurat.png"
+            src={assetUrl('assets/png/icon-darurat.png')}
             alt="Ikon Kontak Darurat"
             className="h-12 w-12 shrink-0 object-contain"
           />

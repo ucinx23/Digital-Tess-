@@ -26,6 +26,7 @@ import { BACKGROUND_PRESETS } from '../data/seedData';
 import { getIDBStorageEstimate } from '../services/indexedDb';
 import { changeLocalCredentials } from '../services/localAuth';
 import { OFFICIAL_LETTER_LOGO_PATH } from '../services/exporters';
+import { assetUrl } from '../utils/assetUrl';
 import { buildRTKopSuratLines } from '../utils/rtLogic';
 
 interface SettingsSyncViewProps {
@@ -178,7 +179,7 @@ export const SettingsSyncView: React.FC<SettingsSyncViewProps> = ({
       <div className="rt-glass-panel flex flex-col justify-between gap-4 rounded-2xl p-5">
         <div className="flex items-center gap-3.5">
           <img
-            src="/assets/png/icon-drive.png"
+            src={assetUrl('assets/png/icon-drive.png')}
             alt="Ikon Pengaturan & Sinkronisasi"
             className="h-12 w-12 shrink-0 object-contain drop-shadow-[0_6px_14px_rgba(14,165,233,0.32)]"
           />

@@ -20,6 +20,7 @@ import {
   X,
 } from 'lucide-react';
 import { BACKGROUND_PRESETS, createInitialDatabase } from './data/seedData';
+import { assetUrl } from './utils/assetUrl';
 import type {
   ActivityLog,
   AppearanceSettings,
@@ -97,17 +98,17 @@ const NAV_ITEMS: {
   icon: React.ComponentType<{ className?: string }>;
   pngIcon: string;
 }[] = [
-  { id: 'dashboard', label: 'Dasbor Visual', icon: LayoutDashboard, pngIcon: '/assets/png/logo-rt-transparent.png' },
-  { id: 'warga', label: 'Data Warga', icon: Users, pngIcon: '/assets/png/icon-warga.png' },
-  { id: 'kk', label: 'Kartu Keluarga', icon: CreditCard, pngIcon: '/assets/png/icon-kk.png' },
-  { id: 'iuran', label: 'Keuangan', icon: Wallet, pngIcon: '/assets/png/icon-iuran.png' },
-  { id: 'mutasi', label: 'Mutasi Warga', icon: ArrowLeftRight, pngIcon: '/assets/png/icon-warga.png' },
-  { id: 'bansos', label: 'Tab Bansos', icon: HandHeart, pngIcon: '/assets/png/icon-bansos.png' },
-  { id: 'mbg', label: 'Tab MBG', icon: Utensils, pngIcon: '/assets/png/icon-bansos.png' },
-  { id: 'pengajuan', label: 'Permintaan & Alarm', icon: BellRing, pngIcon: '/assets/png/icon-iuran.png' },
-  { id: 'surat', label: 'Surat & Formulir', icon: FileText, pngIcon: '/assets/aistudio/images__3__1a08dde3.png' },
-  { id: 'darurat', label: 'Nomor Darurat', icon: PhoneCall, pngIcon: '/assets/png/icon-darurat.png' },
-  { id: 'pengaturan', label: 'Sync & Pengaturan', icon: Settings, pngIcon: '/assets/png/icon-drive.png' },
+  { id: 'dashboard', label: 'Dasbor Visual', icon: LayoutDashboard, pngIcon: assetUrl('assets/png/logo-rt-transparent.png') },
+  { id: 'warga', label: 'Data Warga', icon: Users, pngIcon: assetUrl('assets/png/icon-warga.png') },
+  { id: 'kk', label: 'Kartu Keluarga', icon: CreditCard, pngIcon: assetUrl('assets/png/icon-kk.png') },
+  { id: 'iuran', label: 'Keuangan', icon: Wallet, pngIcon: assetUrl('assets/png/icon-iuran.png') },
+  { id: 'mutasi', label: 'Mutasi Warga', icon: ArrowLeftRight, pngIcon: assetUrl('assets/png/icon-warga.png') },
+  { id: 'bansos', label: 'Tab Bansos', icon: HandHeart, pngIcon: assetUrl('assets/png/icon-bansos.png') },
+  { id: 'mbg', label: 'Tab MBG', icon: Utensils, pngIcon: assetUrl('assets/png/icon-bansos.png') },
+  { id: 'pengajuan', label: 'Permintaan & Alarm', icon: BellRing, pngIcon: assetUrl('assets/png/icon-iuran.png') },
+  { id: 'surat', label: 'Surat & Formulir', icon: FileText, pngIcon: assetUrl('assets/aistudio/images__3__1a08dde3.png') },
+  { id: 'darurat', label: 'Nomor Darurat', icon: PhoneCall, pngIcon: assetUrl('assets/png/icon-darurat.png') },
+  { id: 'pengaturan', label: 'Sync & Pengaturan', icon: Settings, pngIcon: assetUrl('assets/png/icon-drive.png') },
 ];
 
 function playWebAudioAlarm() {
@@ -343,7 +344,7 @@ export default function App() {
       <div className="flex min-h-screen items-center justify-center bg-slate-50 text-slate-900 dark:bg-[#090E1A] dark:text-white">
         <div className="flex flex-col items-center gap-3">
           <img
-            src="/assets/png/logo-rt-transparent.png"
+            src={assetUrl('assets/png/logo-rt-transparent.png')}
             alt="RT Digital"
             className="h-16 w-16 animate-pulse object-contain"
           />
@@ -433,7 +434,7 @@ export default function App() {
           <div className="flex items-center gap-3 border-b border-slate-200/80 px-5 py-4 dark:border-sky-500/15">
             <div className="relative flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-sky-400/35 bg-sky-500/10 shadow-[0_0_20px_-6px_rgba(14,165,233,0.45)]">
               <img
-                src="/assets/png/logo-rt-transparent.png"
+                src={assetUrl('assets/png/logo-rt-transparent.png')}
                 alt="Logo RT Digital"
                 className="h-9 w-9 object-contain drop-shadow-[0_4px_10px_rgba(14,165,233,0.45)]"
               />
@@ -502,7 +503,7 @@ export default function App() {
               <div className="flex items-center justify-between border-b border-slate-200 pb-3 dark:border-slate-800">
                 <div className="flex items-center gap-2.5">
                   <img
-                    src="/assets/png/logo-rt-transparent.png"
+                    src={assetUrl('assets/png/logo-rt-transparent.png')}
                     alt="RT Digital"
                     className="h-9 w-9 object-contain"
                   />

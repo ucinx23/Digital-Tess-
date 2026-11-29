@@ -1,4 +1,5 @@
 import React, { useMemo, useState } from 'react';
+import { assetUrl } from '../utils/assetUrl';
 import { ModalPortal } from './ModalPortal';
 import { SearchableDropboxInput } from './FuturisticDropbox';
 import { ResidentFormModal, type LockedKKContext } from './ResidentFormModal';
@@ -137,7 +138,7 @@ export const FamilyCardsView: React.FC<FamilyCardsViewProps> = ({
       <div className="rt-glass-panel relative z-20 flex flex-col justify-between gap-4 rounded-2xl p-5 lg:flex-row lg:items-center">
         <div className="flex items-center gap-3.5">
           <img
-            src="/assets/png/icon-kk.png"
+            src={assetUrl('assets/png/icon-kk.png')}
             alt="Ikon Kartu Keluarga"
             className="h-12 w-12 shrink-0 object-contain drop-shadow-[0_6px_14px_rgba(16,185,129,0.32)]"
           />
@@ -354,7 +355,7 @@ export const FamilyCardsView: React.FC<FamilyCardsViewProps> = ({
             <div className="flex flex-wrap items-start justify-between gap-3 border-b border-slate-200 pb-4 dark:border-slate-800">
               <div className="flex items-center gap-3">
                 <img
-                  src="/assets/png/icon-kk.png"
+                  src={assetUrl('assets/png/icon-kk.png')}
                   alt=""
                   aria-hidden="true"
                   className="h-11 w-11 shrink-0 object-contain"

@@ -37,11 +37,12 @@ import {
   type AnnualDuesRecap,
   type MonthlyCashReport,
 } from '../utils/financeLogic';
+import { assetUrl } from '../utils/assetUrl';
 
 /**
  * Logo resmi surat menyurat RT/RW sesuai gambar yang diunggah pengguna.
  */
-export const OFFICIAL_LETTER_LOGO_PATH = '/assets/aistudio/images__3__1a08dde3.png';
+export const OFFICIAL_LETTER_LOGO_PATH = assetUrl('assets/aistudio/images__3__1a08dde3.png');
 
 interface CachedLogo {
   dataUrl: string;

@@ -112,3 +112,17 @@ test('offline setup, 1-day remember session, expiration, logout, PIN verificatio
   assert.equal((await verifyLocalDeletePin('123456', store)).verified, false);
   assert.equal((await verifyLocalDeletePin('654321', store)).verified, true);
 });
+
+test('resolveAssetPath supports root (/), portable relative (./), and GitHub Pages subpaths (/repo/)', async () => {
+  const { resolveAssetPath } = await import('./assetUrl');
+  assert.equal(resolveAssetPath('assets/png/icon-warga.png', '/'), '/assets/png/icon-warga.png');
+  assert.equal(resolveAssetPath('/assets/png/icon-warga.png', './'), './assets/png/icon-warga.png');
+  assert.equal(
+    resolveAssetPath('assets/aistudio/images__3__1a08dde3.png', '/rt-digital'),
+    '/rt-digital/assets/aistudio/images__3__1a08dde3.png'
+  );
+  assert.equal(
+    resolveAssetPath('/src/assets/images/bg_civic_horizon_1795923894839.jpg', '/rt-digital/'),
+    '/rt-digital/src/assets/images/bg_civic_horizon_1795923894839.jpg'
+  );
+});

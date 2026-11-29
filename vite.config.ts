@@ -5,8 +5,13 @@ import path from 'path';
 import { defineConfig } from 'vite';
 import { VitePWA } from 'vite-plugin-pwa';
 
-export default defineConfig(() => {
+export default defineConfig(({ command }) => {
+  const rawBase =
+    command === 'serve' ? '/' : (process.env.VITE_BASE_PATH || './');
+  const base = rawBase.endsWith('/') ? rawBase : `${rawBase}/`;
+
   return {
+    base,
     plugins: [
       react(),
       tailwindcss(),
@@ -20,7 +25,7 @@ export default defineConfig(() => {
           'pwa-maskable-512x512.png',
         ],
         manifest: {
-          id: '/',
+          id: base,
           name: 'RT Digital — Sistem Administrasi Warga',
           short_name: 'RT Digital',
           description:
@@ -28,23 +33,23 @@ export default defineConfig(() => {
           theme_color: '#0B1220',
           background_color: '#090E1A',
           display: 'standalone',
-          start_url: '/',
-          scope: '/',
+          start_url: base,
+          scope: base,
           icons: [
             {
-              src: '/pwa-192x192.png',
+              src: 'pwa-192x192.png',
               sizes: '192x192',
               type: 'image/png',
               purpose: 'any',
             },
             {
-              src: '/pwa-512x512.png',
+              src: 'pwa-512x512.png',
               sizes: '512x512',
               type: 'image/png',
               purpose: 'any',
             },
             {
-              src: '/pwa-maskable-512x512.png',
+              src: 'pwa-maskable-512x512.png',
               sizes: '512x512',
               type: 'image/png',
               purpose: 'maskable',
@@ -54,7 +59,7 @@ export default defineConfig(() => {
         workbox: {
           globPatterns: ['**/*.{js,css,html,ico,png,svg,jpg,woff,woff2}'],
           maximumFileSizeToCacheInBytes: 5 * 1024 * 1024,
-          navigateFallback: '/index.html',
+          navigateFallback: 'index.html',
           cleanupOutdatedCaches: true,
         },
         devOptions: {
@@ -62,9 +67,7 @@ export default defineConfig(() => {
           type: 'module',
         },
       }),
-      // Copies src/assets into dist/ so root-relative URLs like
-      // "/src/assets/images/..." (e.g. generate_image output) still resolve
-      // in production builds. Do not remove.
+      // Copies src/assets into dist/ and prepares GitHub Pages (.nojekyll + 404.html)
       {
         name: 'copy-unbundled-src-assets',
         apply: 'build',
@@ -77,6 +80,16 @@ export default defineConfig(() => {
           const distAssets = path.resolve(distDir, 'src/assets');
           if (fs.existsSync(distDir) && fs.existsSync(srcAssets)) {
             fs.cpSync(srcAssets, distAssets, { recursive: true, force: true });
+          }
+          // Ensure GitHub Pages serves SPA routes & static assets cleanly
+          const distIndex = path.resolve(distDir, 'index.html');
+          const dist404 = path.resolve(distDir, '404.html');
+          if (fs.existsSync(distIndex)) {
+            fs.copyFileSync(distIndex, dist404);
+          }
+          const distNoJekyll = path.resolve(distDir, '.nojekyll');
+          if (fs.existsSync(distDir) && !fs.existsSync(distNoJekyll)) {
+            fs.writeFileSync(distNoJekyll, '');
           }
         },
       },

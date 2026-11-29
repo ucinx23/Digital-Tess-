@@ -1,4 +1,5 @@
 import React, { useMemo, useState } from 'react';
+import { assetUrl } from '../utils/assetUrl';
 import {
   ClipboardList,
   FileDown,
@@ -91,7 +92,7 @@ export const SocialProgramsView: React.FC<SocialProgramsViewProps> = ({
       <div className="flex flex-col justify-between gap-4 rounded-2xl border border-slate-200/80 bg-white/85 p-5 backdrop-blur-md dark:border-slate-800 dark:bg-slate-900/80 lg:flex-row lg:items-center">
         <div className="flex items-center gap-3.5">
           <img
-            src="/assets/png/icon-bansos.png"
+            src={assetUrl('assets/png/icon-bansos.png')}
             alt={title}
             className="h-12 w-12 shrink-0 object-contain"
           />

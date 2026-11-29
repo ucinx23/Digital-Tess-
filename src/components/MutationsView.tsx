@@ -1,5 +1,6 @@
 import React, { useMemo, useState } from 'react';
 import { ArrowDownLeft, ArrowUpRight, Plus, UserMinus } from 'lucide-react';
+import { assetUrl } from '../utils/assetUrl';
 import type { MutationRecord, RTDatabase } from '../types/rt';
 import {
   createDefaultReportPeriod,
@@ -80,7 +81,7 @@ export const MutationsView: React.FC<MutationsViewProps> = ({ db, onRecordMutati
       <div className="rt-glass-panel flex flex-col justify-between gap-4 rounded-2xl p-5 lg:flex-row lg:items-center">
         <div className="flex items-center gap-3.5">
           <img
-            src="/assets/png/icon-warga.png"
+            src={assetUrl('assets/png/icon-warga.png')}
             alt="Ikon Mutasi Warga"
             className="h-12 w-12 shrink-0 object-contain drop-shadow-[0_6px_14px_rgba(14,165,233,0.32)]"
           />

@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { X } from 'lucide-react';
+import { assetUrl } from '../utils/assetUrl';
 import type {
   DesilStatus,
   DomicileStatus,
@@ -236,7 +237,7 @@ export const ResidentFormModal: React.FC<ResidentFormModalProps> = ({
         <div className="flex items-center justify-between border-b border-slate-200 pb-3 dark:border-slate-800">
           <div className="flex items-center gap-3">
             <img
-              src="/assets/png/icon-warga.png"
+              src={assetUrl('assets/png/icon-warga.png')}
               alt=""
               aria-hidden="true"
               className="h-9 w-9 shrink-0 object-contain"

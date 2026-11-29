@@ -1,4 +1,5 @@
 import React, { useMemo, useState } from 'react';
+import { assetUrl } from '../utils/assetUrl';
 import {
   BellRing,
   CheckCircle2,
@@ -109,7 +110,7 @@ export const DuesView: React.FC<DuesViewProps> = ({
       <div className="rt-glass-panel flex flex-col justify-between gap-4 rounded-2xl p-5 lg:flex-row lg:items-center">
         <div className="flex items-center gap-3.5">
           <img
-            src="/assets/png/icon-iuran.png"
+            src={assetUrl('assets/png/icon-iuran.png')}
             alt="Ikon Iuran RT"
             className="h-12 w-12 shrink-0 object-contain drop-shadow-[0_6px_14px_rgba(245,158,11,0.32)]"
           />

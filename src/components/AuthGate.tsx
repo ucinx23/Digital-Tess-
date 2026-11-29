@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Eye, EyeOff, KeyRound, Lock, Moon, ShieldCheck, Sun, UserCheck } from 'lucide-react';
 import { BACKGROUND_PRESETS } from '../data/seedData';
 import { loginLocalAuth, setupLocalAuth } from '../services/localAuth';
+import { assetUrl } from '../utils/assetUrl';
 
 interface AuthGateProps {
   configured: boolean;
@@ -110,7 +111,7 @@ export const AuthGate: React.FC<AuthGateProps> = ({
             <div className="flex items-center gap-3.5">
               <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl border border-sky-400/40 bg-sky-500/15 shadow-[0_0_28px_-4px_rgba(56,189,248,0.55)]">
                 <img
-                  src="/assets/png/logo-rt-transparent.png"
+                  src={assetUrl('assets/png/logo-rt-transparent.png')}
                   alt="Logo RT Digital"
                   className="h-12 w-12 object-contain drop-shadow-[0_6px_14px_rgba(56,189,248,0.55)]"
                 />

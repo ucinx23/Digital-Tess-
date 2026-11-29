@@ -1,10 +1,11 @@
 import type { RTDatabase } from '../types/rt';
+import { assetUrl } from '../utils/assetUrl';
 
 export const BACKGROUND_PRESETS = {
-  civic_horizon: '/src/assets/images/bg_civic_horizon_1795923894839.jpg',
-  modern_glass: '/src/assets/images/bg_modern_glass_1795923895166.jpg',
-  emerald_arch: '/src/assets/images/bg_emerald_arch_1795923895358.jpg',
-  emblem: '/src/assets/images/emblem_rt_digital_1795923895601.jpg',
+  civic_horizon: assetUrl('src/assets/images/bg_civic_horizon_1795923894839.jpg'),
+  modern_glass: assetUrl('src/assets/images/bg_modern_glass_1795923895166.jpg'),
+  emerald_arch: assetUrl('src/assets/images/bg_emerald_arch_1795923895358.jpg'),
+  emblem: assetUrl('src/assets/images/emblem_rt_digital_1795923895601.jpg'),
 } as const;
 
 export function createInitialDatabase(): RTDatabase {

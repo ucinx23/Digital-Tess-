@@ -1,4 +1,5 @@
 import React, { useMemo, useRef, useState } from 'react';
+import { assetUrl } from '../utils/assetUrl';
 import {
   ArrowDownUp,
   ArrowRight,
@@ -570,7 +571,7 @@ export const FinanceView: React.FC<FinanceViewProps> = ({
       <div className="rt-glass-panel flex flex-col justify-between gap-4 rounded-2xl p-5 xl:flex-row xl:items-center">
         <div className="flex items-center gap-3.5">
           <img
-            src="/assets/png/icon-iuran.png"
+            src={assetUrl('assets/png/icon-iuran.png')}
             alt="Ikon Keuangan & Buku Kas RT"
             className="h-12 w-12 shrink-0 object-contain drop-shadow-[0_6px_14px_rgba(245,158,11,0.34)]"
           />
